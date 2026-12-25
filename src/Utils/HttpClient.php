@@ -3,21 +3,32 @@
 namespace Usermp\MultiSms\Utils;
 
 use GuzzleHttp\Client;
+use GuzzleHttp\ClientInterface;
 
 class HttpClient
 {
-    protected $client;
+    protected ClientInterface $client;
 
-    public function __construct()
+    /**
+     * @param array $config
+     * @param ClientInterface|null $client
+     */
+    public function __construct(array $config = [], ?ClientInterface $client = null)
     {
-        $this->client = new Client();
+        $this->client = $client ?? new Client($config);
     }
 
+    /**
+     * @param string $method
+     * @param string $url
+     * @param array $options
+     * @return mixed
+     * @throws \Exception
+     */
     public function request($method, $url, $options = [])
     {
         try {
-            $response = $this->client->request($method, $url, $options);
-            return $response->getBody()->getContents();
+            return $this->client->request($method, $url, $options);
         } catch (\Exception $e) {
             throw new \Exception("HTTP request failed: " . $e->getMessage());
         }
