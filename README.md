@@ -45,6 +45,26 @@ Laravel Multisms currently supports the following SMS providers:
 *   Sms.ir
 *   KavehNegar
 *   Ghasedak
+*   Faraz SMS
+
+You can send a message through Faraz SMS by calling the `via` method:
+
+    MultiSms::via('farazsms')->to('09123456789')->send('Hello, World!');
+
+Configure the Faraz SMS driver in `config/multisms.php` with your API key and sender line:
+
+    'farazsms' => [
+        'class' => \Usermp\MultiSms\Providers\FarazSmsProvider::class,
+        'config' => [
+            'api_key'       => env('FARAZSMS_API_KEY'),
+            'sender'        => env('FARAZSMS_SENDER'),
+            'line_number'   => env('FARAZSMS_LINE_NUMBER'),
+            'pattern_code'  => env('FARAZSMS_PATTERN_CODE'),
+            'number_format' => env('FARAZSMS_NUMBER_FORMAT', 'english'),
+        ]
+    ],
+
+Faraz SMS authenticates with the `Api-Key` header against `https://api.farazsms.com`. Simple messages are sent with `POST /ws/v1/sms/simple`. Pattern / OTP messages are sent with `POST /ws/v1/sms/pattern`.
 
 You can add more providers by implementing the `SmsProviderInterface` interface and adding the provider to the `config/multisms.php` file.
 
